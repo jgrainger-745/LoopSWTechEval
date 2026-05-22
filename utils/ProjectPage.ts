@@ -30,7 +30,7 @@ export class ProjectPage {
     // Find the column whose header text matches, then get its parent section/div
     return this.page
       .locator(`[data-column], .column, section, [class*="column"], [class*="Column"]`)
-      .filter({ has: this.page.locator(`h2, h3, [class*="header"], [class*="title"]`, { hasText: columnName }) });
+      .filter({ has: this.page.locator(`h2, [class*="font-semibold text-gray-700 mb-4 px-2"]`, { hasText: columnName }) });
   }
 
   /**
@@ -49,16 +49,15 @@ export class ProjectPage {
 
     // Strategy 2: find the task card and verify its nearest column header
     // Locate the task card element
-    // const taskCard = this.page.locator(`[class*="card"], [class*="task"], li, article`).filter({ hasText: taskName }).first();
-    // await expect(taskCard).toBeVisible({ timeout: 10_000 });
+    const taskCard = this.page.locator(`h3, [class*="font-medium text-gray-900 mb-2"]`).filter({ hasText: taskName }).first();
+
+    await expect(taskCard).toBeVisible({ timeout: 10_000 });
 
     // Walk up the DOM via a broad ancestor selector and check for column header
     // We rely on the column header being visible on page and task being inside that section
-    // const columnHeader = this.page.locator(`h2, h3, [class*="column-header"], [class*="columnHeader"]`, { hasText: columnName });
-    // await expect(columnHeader).toBeVisible({ timeout: 10_000 });
-
-        const columnHeader = this.page.locator(`h2, h3, [class*="column-header"], [class*="columnHeader"]`, { hasText: taskName });
+    const columnHeader = this.page.locator(`h2, [class*="font-semibold text-gray-700 mb-4 px-2"]`, { hasText: columnName });
     await expect(columnHeader).toBeVisible({ timeout: 10_000 });
+
 
     // Verify the task is present somewhere on the page (already checked above)
     // and that the column header is present — this is a lighter fallback assertion.
@@ -69,20 +68,23 @@ export class ProjectPage {
   /**
    * Assert that all expected tags are visible on the task card for the given task name.
    */
-  // async assertTaskTags(taskName: string, expectedTags: string[]): Promise<void> {
-  //   // Locate the card that contains the task name
-  //   const taskCard = this.page
-  //     .locator(`[class*="card"], [class*="task"], li, article`)
-  //     .filter({ hasText: taskName })
-  //     .first();
+  async assertTaskTags(taskName: string, expectedTags: string[]): Promise<void> {
+    // Locate the card that contains the task name
+        const taskCard = this.page
+        .locator(`h2, [class*="font-semibold text-gray-700 mb-4 px-2"]`)
+        .filter({ hasText: taskName })
+        .first();
 
-  //   await expect(taskCard).toBeVisible({ timeout: 10_000 });
 
-    // for (const tag of expectedTags) {
-    //   const tagLocator = taskCard.locator(`[class*="tag"], [class*="label"], [class*="badge"], span`).filter({ hasText: tag }).first();
-    //   await expect(tagLocator).toBeVisible({
-    //     timeout: 10_000,
-    //   });
-    // }
-  // }
+    await expect(taskCard).toBeVisible({ timeout: 10_000 });
+
+    for (const tag of expectedTags) {
+      const tagLocator = taskCard.locator(`[class*="flex flex-wrap gap-2 mb-3"], span`)
+      .filter({ hasText: tag })
+      .first();
+      await expect(tagLocator).toBeVisible({
+        timeout: 10_000,
+      });
+    }
+  }
 }
