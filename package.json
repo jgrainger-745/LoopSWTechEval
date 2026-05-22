@@ -1,0 +1,16 @@
+{
+  "name": "playwright-asana-demo",
+  "version": "1.0.0",
+  "description": "Data-driven Playwright test suite for Asana Demo App",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:report": "playwright show-report",
+    "install:browsers": "playwright install chromium"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.60.0",
+    "@types/node": "^25.9.1",
+    "typescript": "^5.4.0"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "credentials": {
+    "email": "admin",
+    "password": "password123"
+  },
+  "testCases": [
+    {
+      "id": "TC-01",
+      "description": "Verify 'Implement user authentication' is in To Do with Feature and High Priority tags",
+      "project": "Web Application",
+      "taskName": "Implement user authentication",
+      "expectedColumn": "To Do",
+      "expectedTags": ["Feature", "High Priority"]
+    },
+    {
+      "id": "TC-02",
+      "description": "Verify 'Fix navigation bug' is in To Do with Bug tag",
+      "project": "Web Application",
+      "taskName": "Fix navigation bug",
+      "expectedColumn": "To Do",
+      "expectedTags": ["Bug"]
+    },
+    {
+      "id": "TC-03",
+      "description": "Verify 'Design system updates' is In Progress with Design tag",
+      "project": "Web Application",
+      "taskName": "Design system updates",
+      "expectedColumn": "In Progress",
+      "expectedTags": ["Design"]
+    },
+    {
+      "id": "TC-04",
+      "description": "Verify 'Push notification system' is in To Do with Feature tag",
+      "project": "Mobile Application",
+      "taskName": "Push notification system",
+      "expectedColumn": "To Do",
+      "expectedTags": ["Feature"]
+    },
+    {
+      "id": "TC-05",
+      "description": "Verify 'Offline mode' is In Progress with Feature and High Priority tags",
+      "project": "Mobile Application",
+      "taskName": "Offline mode",
+      "expectedColumn": "In Progress",
+      "expectedTags": ["Feature", "High Priority"]
+    },
+    {
+      "id": "TC-06",
+      "description": "Verify 'App icon design' is Done with Design tag",
+      "project": "Mobile Application",
+      "taskName": "App icon design",
+      "expectedColumn": "Done",
+      "expectedTags": ["Design"]
+    }
+  ]
+}
