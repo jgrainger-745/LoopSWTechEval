@@ -30,7 +30,7 @@ export class ProjectPage {
     // Find the column whose header text matches, then get its parent section/div
     return this.page
       .locator(`[data-column], .column, section, [class*="column"], [class*="Column"]`)
-      .filter({ has: this.page.locator(`h2, [class*="font-semibold text-gray-700 mb-4 px-2"]`, { hasText: columnName }) });
+      .filter({ has: this.page.locator(`h2"]`, { hasText: columnName }) });
   }
 
   /**
@@ -49,13 +49,13 @@ export class ProjectPage {
 
     // Strategy 2: find the task card and verify its nearest column header
     // Locate the task card element
-    const taskCard = this.page.locator(`h3, [class*="font-medium text-gray-900 mb-2"]`).filter({ hasText: taskName }).first();
+    const taskCard = this.page.locator(`h3`).filter({ hasText: taskName }).first();
 
     await expect(taskCard).toBeVisible({ timeout: 10_000 });
 
     // Walk up the DOM via a broad ancestor selector and check for column header
     // We rely on the column header being visible on page and task being inside that section
-    const columnHeader = this.page.locator(`h2, [class*="font-semibold text-gray-700 mb-4 px-2"]`, { hasText: columnName });
+    const columnHeader = this.page.locator(`h2`, { hasText: columnName });
     await expect(columnHeader).toBeVisible({ timeout: 10_000 });
 
 
@@ -71,7 +71,7 @@ export class ProjectPage {
   async assertTaskTags(taskName: string, expectedTags: string[]): Promise<void> {
     // Locate the card that contains the task name
         const taskCard = this.page
-        .locator(`h2, [class*="font-semibold text-gray-700 mb-4 px-2"]`)
+        .locator(`h2`)
         .filter({ hasText: taskName })
         .first();
 
@@ -79,7 +79,7 @@ export class ProjectPage {
     await expect(taskCard).toBeVisible({ timeout: 10_000 });
 
     for (const tag of expectedTags) {
-      const tagLocator = taskCard.locator(`[class*="flex flex-wrap gap-2 mb-3"], span`)
+      const tagLocator = taskCard.locator(`span`)
       .filter({ hasText: tag })
       .first();
       await expect(tagLocator).toBeVisible({
